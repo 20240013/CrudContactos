@@ -1,2 +1,65 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
+﻿using Microsoft.Data.Sqlite;
+
+class Program
+{
+    const string Conexion = "Data Source=contactos.db";
+
+    static void Main()
+    {
+        CrearTabla();
+        while (true)
+        {
+            Console.WriteLine("\n--- CRUD CONTACTOS ---");
+            Console.WriteLine("1. Agregar contacto");
+            Console.WriteLine("2. Listar contactos");
+            Console.WriteLine("3. Editar contacto");
+            Console.WriteLine("4. Eliminar contacto");
+            Console.WriteLine("5. Salir");
+            Console.Write("Opcion: ");
+            switch (Console.ReadLine())
+            {
+                case "1": Agregar(); break;
+                case "2": Listar(); break;
+                case "3": Editar(); break;
+                case "4": Eliminar(); break;
+                case "5": return;
+                default: Console.WriteLine("Opcion invalida."); break;
+            }
+        }
+    }
+
+    static void CrearTabla()
+    {
+        using var con = new SqliteConnection(Conexion);
+        con.Open();
+        var cmd = con.CreateCommand();
+        cmd.CommandText = @"CREATE TABLE IF NOT EXISTS Contactos (
+            Id INTEGER PRIMARY KEY AUTOINCREMENT,
+            Nombre TEXT NOT NULL,
+            Telefono TEXT NOT NULL)";
+        cmd.ExecuteNonQuery();
+    }
+
+    static void Agregar()
+    {
+        Console.Write("Nombre: ");
+        var nombre = Console.ReadLine() ?? "";
+        Console.Write("Telefono: ");
+        var telefono = Console.ReadLine() ?? "";
+
+        using var con = new SqliteConnection(Conexion);
+        con.Open();
+        var cmd = con.CreateCommand();
+        cmd.CommandText = "INSERT INTO Contactos (Nombre, Telefono) VALUES ($n, $t)";
+        cmd.Parameters.AddWithValue("$n", nombre);
+        cmd.Parameters.AddWithValue("$t", telefono);
+        cmd.ExecuteNonQuery();
+        Console.WriteLine("Contacto agregado.");
+    }
+
+    static void Listar() { Console.WriteLine("Pendiente"); }
+
+    static void Editar() { Console.WriteLine("Pendiente"); }
+
+    static void Eliminar() { Console.WriteLine("Pendiente"); }
+}
