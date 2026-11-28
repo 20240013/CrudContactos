@@ -93,5 +93,21 @@ class Program
         Console.WriteLine(filas > 0 ? "Contacto actualizado." : "No existe ese ID.");
     }
 
-    static void Eliminar() { Console.WriteLine("Pendiente"); }
+    static void Eliminar()
+    {
+        Console.Write("ID del contacto a eliminar: ");
+        if (!int.TryParse(Console.ReadLine(), out int id))
+        {
+            Console.WriteLine("ID invalido.");
+            return;
+        }
+
+        using var con = new SqliteConnection(Conexion);
+        con.Open();
+        var cmd = con.CreateCommand();
+        cmd.CommandText = "DELETE FROM Contactos WHERE Id = $id";
+        cmd.Parameters.AddWithValue("$id", id);
+        var filas = cmd.ExecuteNonQuery();
+        Console.WriteLine(filas > 0 ? "Contacto eliminado." : "No existe ese ID.");
+    }
 }
