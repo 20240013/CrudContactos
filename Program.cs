@@ -69,7 +69,29 @@ class Program
             Console.WriteLine($"{r.GetInt32(0)} | {r.GetString(1)} | {r.GetString(2)}");
     }
 
-    static void Editar() { Console.WriteLine("Pendiente"); }
+    static void Editar()
+    {
+        Console.Write("ID del contacto a editar: ");
+        if (!int.TryParse(Console.ReadLine(), out int id))
+        {
+            Console.WriteLine("ID invalido.");
+            return;
+        }
+        Console.Write("Nuevo nombre: ");
+        var nombre = Console.ReadLine() ?? "";
+        Console.Write("Nuevo telefono: ");
+        var telefono = Console.ReadLine() ?? "";
+
+        using var con = new SqliteConnection(Conexion);
+        con.Open();
+        var cmd = con.CreateCommand();
+        cmd.CommandText = "UPDATE Contactos SET Nombre = $n, Telefono = $t WHERE Id = $id";
+        cmd.Parameters.AddWithValue("$n", nombre);
+        cmd.Parameters.AddWithValue("$t", telefono);
+        cmd.Parameters.AddWithValue("$id", id);
+        var filas = cmd.ExecuteNonQuery();
+        Console.WriteLine(filas > 0 ? "Contacto actualizado." : "No existe ese ID.");
+    }
 
     static void Eliminar() { Console.WriteLine("Pendiente"); }
 }
