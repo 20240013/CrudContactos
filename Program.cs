@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.Sqlite;
+using Microsoft.Data.Sqlite;
 
 class Program
 {
@@ -57,7 +57,17 @@ class Program
         Console.WriteLine("Contacto agregado.");
     }
 
-    static void Listar() { Console.WriteLine("Pendiente"); }
+    static void Listar()
+    {
+        using var con = new SqliteConnection(Conexion);
+        con.Open();
+        var cmd = con.CreateCommand();
+        cmd.CommandText = "SELECT Id, Nombre, Telefono FROM Contactos";
+        using var r = cmd.ExecuteReader();
+        Console.WriteLine("\nID | Nombre | Telefono");
+        while (r.Read())
+            Console.WriteLine($"{r.GetInt32(0)} | {r.GetString(1)} | {r.GetString(2)}");
+    }
 
     static void Editar() { Console.WriteLine("Pendiente"); }
 
