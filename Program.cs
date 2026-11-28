@@ -47,6 +47,12 @@ class Program
         Console.Write("Telefono: ");
         var telefono = Console.ReadLine() ?? "";
 
+        if (string.IsNullOrWhiteSpace(nombre) || string.IsNullOrWhiteSpace(telefono))
+        {
+            Console.WriteLine("Nombre y telefono son obligatorios.");
+            return;
+        }
+
         using var con = new SqliteConnection(Conexion);
         con.Open();
         var cmd = con.CreateCommand();
@@ -81,6 +87,12 @@ class Program
         var nombre = Console.ReadLine() ?? "";
         Console.Write("Nuevo telefono: ");
         var telefono = Console.ReadLine() ?? "";
+
+        if (string.IsNullOrWhiteSpace(nombre) || string.IsNullOrWhiteSpace(telefono))
+        {
+            Console.WriteLine("Nombre y telefono son obligatorios.");
+            return;
+        }
 
         using var con = new SqliteConnection(Conexion);
         con.Open();
